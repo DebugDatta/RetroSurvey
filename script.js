@@ -452,10 +452,27 @@
     }
   }
 
+  function setupEmailCopyButtons() {
+    document.querySelectorAll("[data-copy-email]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const status = button.parentElement.querySelector(".email-copy__status");
+        status.textContent = "";
+        try {
+          await navigator.clipboard.writeText(button.dataset.copyEmail);
+          status.textContent = "Email copied to clipboard.";
+        } catch (error) {
+          console.error("Could not copy email address:", error);
+          status.textContent = "Copy failed. Select the email address above to copy it.";
+        }
+      });
+    });
+  }
+
   /* ------------------------------------------------------------------
      Boot
   ------------------------------------------------------------------- */
   (function init() {
+    setupEmailCopyButtons();
     if (state.completed) {
       showScreen("complete");
     } else if (state.terminated) {

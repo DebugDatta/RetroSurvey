@@ -202,6 +202,60 @@ a, button, input, label { -webkit-tap-highlight-color: transparent; }
   line-height: 1.55;
 }
 
+.email-disclosure {
+  display: inline-block;
+  position: relative;
+  vertical-align: baseline;
+}
+
+.email-disclosure summary {
+  display: inline;
+  color: var(--red);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.email-copy {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: min(82vw, 360px);
+  padding: 10px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: var(--shadow-pop-sm);
+  font-size: 0.85rem;
+}
+
+.email-copy code {
+  overflow-wrap: anywhere;
+}
+
+.email-copy__button {
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 7px 10px;
+  background: var(--mustard);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.email-copy__status {
+  flex-basis: 100%;
+  font-size: 0.8rem;
+}
+
 .meta-chips {
   list-style: none;
   display: flex;
