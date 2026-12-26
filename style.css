@@ -86,6 +86,11 @@ a, button, input, label { -webkit-tap-highlight-color: transparent; }
   outline-offset: 3px;
 }
 
+.poster-card :focus-visible,
+.card :focus-visible {
+  outline-color: var(--ink);
+}
+
 /* ==========================================================================
    Ambient decorative layer — subtle, performance-light, identical across
    treatment & control to avoid any emotional priming difference.
@@ -120,6 +125,8 @@ a, button, input, label { -webkit-tap-highlight-color: transparent; }
   .floatie--camera { width: 86px; height: 70px; top: 3%; right: 2%; opacity: 0.55; }
   .floatie--cassette { width: 86px; height: 56px; bottom: 4%; left: 2%; opacity: 0.55; }
   .floatie--star { display: none; }
+  .floatie { animation: none; filter: none; }
+  .grain { display: none; }
 }
 
 @keyframes bob {
@@ -133,6 +140,7 @@ a, button, input, label { -webkit-tap-highlight-color: transparent; }
 #app {
   position: relative;
   z-index: 1;
+  min-height: 100vh;
   min-height: 100svh;
   display: flex;
   align-items: center;
@@ -209,7 +217,9 @@ a, button, input, label { -webkit-tap-highlight-color: transparent; }
 }
 
 .email-disclosure summary {
-  display: inline;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--red);
   cursor: pointer;
   text-decoration: underline;
@@ -236,6 +246,11 @@ a, button, input, label { -webkit-tap-highlight-color: transparent; }
   font-size: 0.85rem;
 }
 
+.email-disclosure--end .email-copy {
+  right: 0;
+  left: auto;
+}
+
 .email-copy code {
   overflow-wrap: anywhere;
 }
@@ -244,6 +259,7 @@ a, button, input, label { -webkit-tap-highlight-color: transparent; }
   border: 2px solid var(--ink);
   border-radius: 10px;
   padding: 7px 10px;
+  min-height: 44px;
   background: var(--mustard);
   color: var(--ink);
   font: inherit;
@@ -308,7 +324,6 @@ a, button, input, label { -webkit-tap-highlight-color: transparent; }
   transition: transform 0.12s ease, box-shadow 0.12s ease;
   min-height: 48px;
 }
-.btn:hover { transform: translate(-1px, -1px); box-shadow: 7px 7px 0 var(--ink); }
 .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
 .btn:disabled {
   opacity: 0.45;
@@ -369,7 +384,7 @@ a, button, input, label { -webkit-tap-highlight-color: transparent; }
   border: var(--border-thick) solid var(--ink);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-pop);
-  padding: clamp(24px, 5vw, 40px);
+  padding: clamp(20px, 5vw, 40px);
   min-height: 260px;
 }
 
@@ -441,7 +456,6 @@ a, button, input, label { -webkit-tap-highlight-color: transparent; }
   font-size: 0.95rem;
   line-height: 1.4;
 }
-.option:hover { background: var(--cream-dim); }
 .option:active { transform: scale(0.99); }
 .option em { font-style: normal; opacity: 0.65; font-size: 0.85em; }
 
@@ -523,7 +537,6 @@ a, button, input, label { -webkit-tap-highlight-color: transparent; }
   min-height: 44px;
   transition: background 0.12s ease, transform 0.1s ease;
 }
-.likert-btn:hover { background: var(--cream-dim); }
 .likert-btn:active { transform: scale(0.95); }
 .likert-btn[aria-pressed="true"] {
   background: var(--mustard);
@@ -533,7 +546,7 @@ a, button, input, label { -webkit-tap-highlight-color: transparent; }
 .likert-group { display: grid; gap: 22px; }
 .likert-item__stmt { font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; line-height: 1.45; }
 .likert-item__stmt--solo { font-size: 1.05rem; margin-top: 4px; }
-.likert--compact .likert-btn { min-height: 40px; }
+.likert--compact .likert-btn { min-height: 44px; }
 
 @media (max-width: 420px) {
   .likert { gap: 6px; }
@@ -574,6 +587,19 @@ a, button, input, label { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 480px) {
   .nav-row { flex-direction: row; }
   .nav-row .btn { flex: 1; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translate(-1px, -1px); box-shadow: 7px 7px 0 var(--ink); }
+  .option:hover { background: var(--cream-dim); }
+  .likert-btn:hover { background: var(--cream-dim); }
+}
+
+@media (max-width: 360px) {
+  #app { padding: 12px; }
+  .poster-card { padding: 20px; }
+  .card { padding: 12px; }
+  .likert { gap: 4px; }
 }
 
 ::selection { background: var(--mustard); color: var(--ink); }
