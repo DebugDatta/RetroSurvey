@@ -1,14 +1,14 @@
 /* ==========================================================================
-   Logging Off, Looking Back — survey logic
+   A Day in Your Life - survey logic
    Vanilla JS, no build step. Single responsibility areas:
-     1. CONFIG            — deployment-specific settings
-     2. STATE + STORAGE    — in-memory state + sessionStorage persistence
-     3. STEP DEFINITIONS   — ordered list of steps, built from <template>s
-     4. RENDERING          — paint the active step into the DOM
-     5. VALIDATION         — per-step required-field checks
-     6. NAVIGATION         — next/back/terminate transitions
-     7. RANDOMIZATION      — scenario condition assignment
-     8. SUBMISSION         — payload build + fetch to Apps Script
+     1. CONFIG            - deployment-specific settings
+     2. STATE + STORAGE    - in-memory state + sessionStorage persistence
+     3. STEP DEFINITIONS   - ordered list of steps, built from <template>s
+     4. RENDERING          - paint the active step into the DOM
+     5. VALIDATION         - per-step required-field checks
+     6. NAVIGATION         - next/back/terminate transitions
+     7. RANDOMIZATION      - scenario condition assignment
+     8. SUBMISSION         - payload build + fetch to Apps Script
    ========================================================================== */
 
 (function () {
@@ -22,8 +22,8 @@
      this form sends and never grants read/edit access to the sheet.
   ------------------------------------------------------------------- */
   const CONFIG = {
-    ENDPOINT_URL: "https://script.google.com/macros/s/AKfycby08fs0u5uWBqn6SFPIn-uKIUjpu2VR3qg9-SO5TBPSESnm5CQLJJqxJ_yJvKxT2c3wKw/exec",
-    STORAGE_KEY: "loolb_survey_v1",
+    ENDPOINT_URL: "https://script.google.com/macros/s/AKfycbwnFw4iUODcZ3itIL3NP8Uh21aiy4AuJvbdwT0tZz72_scLi5z4Ah2K7JWORAKmls5Knw/exec",
+    STORAGE_KEY: "loolb_survey_v7",
   };
 
   /* ------------------------------------------------------------------
@@ -32,12 +32,11 @@
   const defaultState = () => ({
     stepIndex: 0,
     responses: {},
-    condition: null,       // "A" (treatment) | "B" (control) — assigned once
+    condition: null,       // "A" (treatment) | "B" (control), assigned once
     responseId: null,
     startedAt: null,
     completed: false,
     terminated: false,
-    terminateReason: null,
   });
 
   let state = loadState() || defaultState();
@@ -49,7 +48,7 @@
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === "object") return parsed;
     } catch (e) {
-      /* corrupted or inaccessible storage — start fresh */
+      /* corrupted or inaccessible storage, start fresh */
     }
     return null;
   }
@@ -58,7 +57,7 @@
     try {
       sessionStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
-      /* storage unavailable (private browsing, quota) — survey still works,
+      /* storage unavailable (private browsing, quota), survey still works,
          it just won't survive a refresh */
     }
   }
@@ -148,7 +147,7 @@
         btn.className = "likert-btn";
         btn.textContent = String(v);
         btn.setAttribute("aria-pressed", "false");
-        btn.setAttribute("aria-label", `${v} ${v === 1 ? "– " + low : v === 5 ? "– " + high : ""}`);
+        btn.setAttribute("aria-label", `${v}${v === 1 ? ": " + low : v === 5 ? ": " + high : ""}`);
         btn.dataset.value = String(v);
         btn.addEventListener("click", () => {
           el.querySelectorAll(".likert-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
@@ -171,7 +170,7 @@
     const textEl = root.querySelector("#scenario-text");
     const heading = root.querySelector("#scenario-heading");
     const copy = SCENARIOS[state.condition];
-    heading.textContent = "Imagine your day";
+    heading.textContent = "Picture this";
     textEl.textContent = copy;
   }
 
@@ -203,8 +202,18 @@
   function restoreAnswers(root, step) {
     const key = step.key;
 
-    if (["consent", "age", "device_usage"].includes(key)) {
-      const fieldMap = { consent: "consent", age: "age_group", device_usage: "device_usage" };
+    if (key === "age") {
+      const input = root.querySelector('input[name="age"]');
+      if (state.responses.age !== undefined) input.value = String(state.responses.age);
+      input.addEventListener("input", () => {
+        state.responses.age = input.value;
+        saveState();
+        hideError();
+      });
+    }
+
+    if (["consent", "device_usage"].includes(key)) {
+      const fieldMap = { consent: "consent", device_usage: "device_usage" };
       const field = fieldMap[key];
       const val = state.responses[field];
       if (val) {
@@ -225,18 +234,6 @@
       root.querySelectorAll('input[name="wishlist"]').forEach((inp) => {
         inp.checked = saved.includes(inp.value);
       });
-    }
-
-    if (key === "scenario") {
-      const ack = root.querySelector("#scenario-ack");
-      if (ack) {
-        ack.checked = !!state.responses.scenario_ack;
-        ack.addEventListener("change", () => {
-          state.responses.scenario_ack = ack.checked;
-          saveState();
-          hideError();
-        });
-      }
     }
 
     // likerts: restore selected button state
@@ -271,24 +268,28 @@
     switch (step.key) {
       case "consent":
         return state.responses.consent ? true : fail("Please choose an option to continue.");
-      case "age":
-        return state.responses.age_group ? true : fail("Please choose an option to continue.");
+      case "age": {
+        const value = card.querySelector('input[name="age"]').value;
+        return value !== "" && Number.isInteger(Number(value))
+          ? true
+          : fail("Please enter a whole number to continue.");
+      }
       case "device_usage":
         return state.responses.device_usage ? true : fail("Please choose an option to continue.");
       case "retro_baseline":
-        return state.responses.retro_baseline ? true : fail("Please select a rating from 1 to 5.");
-      case "scenario":
-        return state.responses.scenario_ack ? true : fail("Please confirm you've pictured the situation before continuing.");
+        return state.responses.q16 ? true : fail("Please select a rating from 1 to 5.");
       case "fatigue_block":
-        return ["q5", "q6", "q7", "q8"].every((f) => state.responses[f]) ? true : fail("Please rate all four statements.");
+        return ["q4", "q5", "q6"].every((f) => state.responses[f]) ? true : fail("Please rate all three statements.");
       case "nostalgia_block":
-        return ["q9", "q10", "q11"].every((f) => state.responses[f]) ? true : fail("Please rate all three statements.");
+        return ["q7", "q8", "q9"].every((f) => state.responses[f]) ? true : fail("Please rate all three statements.");
+      case "attention_check":
+        return state.responses.q10 ? true : fail("Please select a rating from 1 to 5.");
       case "purchase_block":
-        return ["q12", "q13", "q14"].every((f) => state.responses[f]) ? true : fail("Please rate all three statements.");
+        return ["q11", "q12", "q13"].every((f) => state.responses[f]) ? true : fail("Please rate all three statements.");
+      case "manipulation_check":
+        return state.responses.q14 ? true : fail("Please select a rating from 1 to 5.");
       case "wishlist":
         return (state.responses.wishlist || []).length > 0 ? true : fail("Please select at least one option (or “None of the above”).");
-      case "attention_check":
-        return state.responses.q16 ? true : fail("Please select a rating from 1 to 5.");
       default:
         return true;
     }
@@ -336,18 +337,11 @@
   function advance() {
     const step = STEPS[state.stepIndex];
 
-    // Eligibility gates
     if (step.key === "consent" && state.responses.consent === "no") {
-      terminate("consent_declined", "Thanks for stopping by", "You chose not to consent to participate — no responses have been recorded. Thank you for your time.");
+      terminate();
       return;
     }
-    if (step.key === "age" && ["under_18", "30_plus"].includes(state.responses.age_group)) {
-      terminate("age_ineligible", "Thanks for stopping by", "This survey is only for respondents aged 18–29, so we won't continue further. Thank you for your interest in this research.");
-      return;
-    }
-
-    // Assign condition the moment we're about to enter the scenario step,
-    // and only once — never re-rolled on back/forward navigation or refresh.
+    // Assign condition when entering the scenario step, and only once.
     const nextIndex = state.stepIndex + 1;
     if (STEPS[nextIndex] && STEPS[nextIndex].key === "scenario" && !state.condition) {
       state.condition = Math.random() < 0.5 ? "A" : "B";
@@ -362,27 +356,24 @@
     renderStep();
   }
 
-  function terminate(reason, title, copy) {
+  function terminate() {
     state.terminated = true;
-    state.terminateReason = reason;
     saveState();
-    document.getElementById("terminate-title").textContent = title;
-    document.getElementById("terminate-copy").textContent = copy;
-    showScreen("terminate");
+    showTerminate();
   }
   function showTerminate() {
     showScreen("terminate");
   }
 
   /* ------------------------------------------------------------------
-     7. RANDOMIZATION — scenario copy
+     7. RANDOMIZATION - scenario copy
      Wording must stay byte-identical to the approved instrument; only
      the *presentation structure* (card, type scale, spacing) is shared
      between conditions so neither looks more dramatic than the other.
   ------------------------------------------------------------------- */
   const SCENARIOS = {
-    A: "You spend much of your day connected to digital devices. Notifications frequently interrupt your activities, social media feeds keep refreshing, and information arrives from multiple platforms throughout the day. You repeatedly switch between messages, videos, updates and online content. Even during breaks, new notifications and updates continue to draw your attention. By the end of the day, you have spent considerable time surrounded by a constant stream of digital information.",
-    B: "You spend your day following your usual routine. You attend to your regular activities, interact with people around you, complete your daily tasks and take breaks when needed. Your day progresses at a comfortable pace, with time for different activities and rest. By the end of the day, you have spent time completing your tasks and engaging in your usual daily experiences.",
+    A: "You spend the day on your usual tasks, using your phone and laptop along the way and taking a short break in the afternoon. Throughout the day, notifications arrive every few minutes. Your feeds keep refreshing, and you switch repeatedly between messages, videos and updates from several apps, including during your break.",
+    B: "You spend the day on your usual tasks, using your phone and laptop along the way and taking a short break in the afternoon. Throughout the day, a few notifications arrive. You check messages, videos and updates one at a time when you choose to, including during your break.",
   };
 
   /* ------------------------------------------------------------------
@@ -397,30 +388,30 @@
       response_id: state.responseId || (state.responseId = uuid()),
       client_timestamp: new Date().toISOString(),
       consent: r.consent === "yes" ? "Yes" : "No",
-      age_group: r.age_group,
+      age: Number(r.age),
       eligible: true,
       digital_device_usage: r.device_usage,
-      retro_product_interest_baseline: r.retro_baseline,
+      retro_product_interest_q16: r.q16,
       experimental_condition: state.condition === "A" ? "Treatment" : "Control",
       scenario_id: state.condition,
-      manipulation_check_q5: r.q5,
+      manipulation_check_q14: r.q14,
+      digital_fatigue_q4: r.q4,
+      digital_fatigue_q5: r.q5,
       digital_fatigue_q6: r.q6,
-      digital_fatigue_q7: r.q7,
-      digital_fatigue_q8: r.q8,
+      vicarious_nostalgia_q7: r.q7,
+      vicarious_nostalgia_q8: r.q8,
       vicarious_nostalgia_q9: r.q9,
-      vicarious_nostalgia_q10: r.q10,
-      vicarious_nostalgia_q11: r.q11,
+      attention_check_q10: r.q10,
+      attention_check_passed: Number(r.q10) === 4 ? 1 : 0,
+      purchase_intention_q11: r.q11,
       purchase_intention_q12: r.q12,
       purchase_intention_q13: r.q13,
-      purchase_intention_q14: r.q14,
       retro_technology_interest: has("retro_tech"),
       retro_fashion_interest: has("retro_fashion"),
       retro_entertainment_interest: has("retro_entertainment"),
       retro_accessory_interest: has("retro_accessories"),
       retro_room_decor_interest: has("retro_decor"),
       none_of_the_above: has("none"),
-      attention_check_q16: r.q16,
-      attention_check_passed: Number(r.q16) === 5 ? 1 : 0,
       completion_status: "Completed",
     };
   }
@@ -432,7 +423,7 @@
     const payload = buildPayload();
 
     if (!CONFIG.ENDPOINT_URL || CONFIG.ENDPOINT_URL.indexOf("PASTE_YOUR") === 0) {
-      // Not configured yet — fail safely with the retry/error screen rather
+      // Not configured yet - fail safely with the retry/error screen rather
       // than pretending the response was recorded.
       console.error("Survey endpoint is not configured. Set CONFIG.ENDPOINT_URL in script.js.");
       showScreen("error");

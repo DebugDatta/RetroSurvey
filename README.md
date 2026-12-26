@@ -7,6 +7,8 @@ An interactive, mobile-first research survey for *"From Digital Fatigue to Retro
 
 The frontend never talks to Google Sheets directly. It POSTs a JSON payload to the Apps Script Web App, which validates it and writes the row. This keeps your spreadsheet ID and any sharing permissions out of the public site entirely.
 
+The survey takes about 1-2 minutes and collects age in whole years for later analysis. There are no age-based eligibility limits.
+
 ---
 
 ## 1. Create the Google Sheet + backend

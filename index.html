@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Logging Off, Looking Back - Gen Z Retro Consumption Survey</title>
-<meta name="description" content="An academic research survey on digital fatigue, nostalgia, and retro-product purchase intention among Indian Gen Z. Approx. 4-5 minutes.">
+<title>A Day in Your Life - Everyday Experiences and Consumer Preferences</title>
+<meta name="description" content="An academic study of everyday experiences and consumer preferences among people in India. Approx. 1-2 minutes.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📼</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,28 +50,28 @@
   ========================================================== -->
   <section class="screen screen--landing is-active" id="screen-landing" aria-labelledby="landing-title">
     <div class="poster-card">
-      <p class="eyebrow">Academic research survey</p>
-      <h1 id="landing-title" class="display-title">Logging Off,<br>Looking Back</h1>
-      <p class="subtitle">Why Gen Z loves the retro era</p>
+      <p class="eyebrow">Hi there, and welcome!</p>
+      <h1 id="landing-title" class="display-title">A Day in Your Life</h1>
+      <p class="subtitle">Everyday experiences and consumer preferences · 1-2 minutes</p>
 
       <div class="intro-copy">
-        <p>Ever wondered why digicams, Y2K fashion, cassette players and vintage aesthetics are making a comeback among Gen&nbsp;Z?</p>
-        <p>Is it nostalgia for a time we never lived in, a break from our always-online lives, or simply the charm of things that feel different?</p>
-        <p>We're exploring how digital experiences and our fascination with the past may shape the way we feel about and choose retro-inspired products. If you're aged 18–29 and based in India, we'd love to hear your perspective.</p>
+        <p>We'd love to hear from you. This academic study looks at everyday experiences and consumer preferences among people in India. There are no right or wrong answers, so just go with what feels true for you.</p>
         <div class="privacy-notice">
-  <strong>Anonymous & Confidential</strong>
-  <p>
-    This survey does not ask for your name, email address, phone number,
-    or other direct personal identifiers. Responses are stored using a
-    randomly generated response ID and used exclusively for academic
-    research. Data will be analysed in aggregate. Participation is
-    voluntary.
-  </p>
-</div>
+          <strong>Your consent</strong>
+          <p>Before we begin, here is what taking part means:</p>
+          <ul>
+            <li>It takes about 1-2 minutes: you will read a short description and answer a few questions.</li>
+            <li>It is completely voluntary. You can stop at any point before submitting, with no consequences.</li>
+            <li>We won't ask for your name, email or phone number. Your answers are stored under a random ID.</li>
+            <li>Your answers will be used only for academic research and analysed together with others'.</li>
+            <li>Once submitted, your response can't easily be identified or withdrawn.</li>
+            <li>Questions? We're happy to help. Contact <a href="mailto:debugdatta@gmail.com">Pramit Datta</a> or <a href="mailto:spranita1515@gmail.com">Pranita Sonawane</a>.</li>
+          </ul>
+        </div>
       </div>
 
       <ul class="meta-chips">
-        <li>🇮🇳 India, ages 18–29</li>
+        <li>🇮🇳 India</li>
         <li>⏱️ 1-2 minutes</li>
         <li>🔒 Confidential &amp; voluntary</li>
       </ul>
@@ -79,7 +79,7 @@
       <button class="btn btn--primary btn--big" id="btn-start" type="button">
         Start survey
       </button>
-      <p class="fineprint">There are no right or wrong answers - just your honest opinions. Your responses are used only for academic research.</p>
+      <p class="fineprint">There are no right or wrong answers - just go with what feels true for you.</p>
     </div>
   </section>
 
@@ -111,13 +111,13 @@
   </section>
 
   <!-- =========================================================
-       TERMINATION SCREEN (consent refusal / age ineligible)
+       TERMINATION SCREEN (consent refusal)
   ========================================================== -->
   <section class="screen screen--end" id="screen-terminate" aria-labelledby="terminate-title">
     <div class="poster-card poster-card--compact">
       <div class="end-icon" aria-hidden="true">👋</div>
       <h1 id="terminate-title" class="display-title display-title--sm">Thanks for stopping by</h1>
-      <p class="end-copy" id="terminate-copy">This survey is only for Indian residents aged 18–29, so we won't continue further. Thank you for your time and interest in this research.</p>
+      <p class="end-copy" id="terminate-copy">No problem at all, and thank you for stopping by! Nothing has been recorded.</p>
     </div>
   </section>
 
@@ -160,8 +160,8 @@
         <circle cx="100" cy="64" r="34" fill="var(--mustard)" stroke="var(--ink)" stroke-width="4"/>
         <text x="100" y="74" font-size="34" text-anchor="middle">✓</text>
       </svg>
-      <h1 id="complete-title" class="display-title display-title--sm">Thank you for<br>looking back with us.</h1>
-      <p class="end-copy">Your response has been recorded successfully. Thank you for taking a few minutes to help us understand how digital experiences, nostalgia, and retro-inspired products shape Gen&nbsp;Z consumer preferences.</p>
+      <h1 id="complete-title" class="display-title display-title--sm">That's a wrap.<br>Thank you!</h1>
+      <p class="end-copy">Your response has been recorded, and we really appreciate your time. This study looks at how different digital experiences relate to feelings about the past and interest in retro products. You were shown one of two imagined days, so please don't discuss the details with others who may take the survey.</p>
     </div>
   </section>
 
@@ -178,138 +178,135 @@
 <div id="step-templates" hidden>
 
   <!-- STEP: consent -->
-  <template data-step="consent" data-section="A little about you">
-    <h2 class="q-title">Are you willing to participate in this academic research survey?</h2>
+  <template data-step="consent" data-section="Your consent">
+    <h2 class="q-title">Q1. I have read the consent information and I agree to take part.</h2>
     <div class="options options--radio" data-field="consent">
-      <label class="option"><input type="radio" name="consent" value="yes" required><span>Yes, I consent to participate.</span></label>
-      <label class="option"><input type="radio" name="consent" value="no"><span>No, I do not consent.</span></label>
+      <label class="option"><input type="radio" name="consent" value="yes" required><span>Yes, count me in</span></label>
+      <label class="option"><input type="radio" name="consent" value="no"><span>No, thank you</span></label>
     </div>
   </template>
 
-  <!-- STEP: age -->
-  <template data-step="age" data-section="A little about you">
-    <h2 class="q-title">Which age group do you belong to?</h2>
-    <div class="options options--radio" data-field="age_group">
-      <label class="option"><input type="radio" name="age_group" value="under_18" required><span>Under 18</span></label>
-      <label class="option"><input type="radio" name="age_group" value="18_21"><span>18–21</span></label>
-      <label class="option"><input type="radio" name="age_group" value="22_25"><span>22–25</span></label>
-      <label class="option"><input type="radio" name="age_group" value="26_29"><span>26–29</span></label>
-      <label class="option"><input type="radio" name="age_group" value="30_plus"><span>30 or above</span></label>
+  <!-- STEP: age (Q2) -->
+  <template data-step="age" data-section="A quick hello">
+    <h2 class="q-title">Q2. How old are you?</h2>
+    <div class="options" data-field="age">
+      <label class="field-label" for="age-input">Age in whole years</label>
+      <input class="number-input" id="age-input" name="age" type="number" inputmode="numeric" step="1" required>
     </div>
   </template>
 
   <!-- STEP: device usage (Q3) -->
-  <template data-step="device_usage" data-section="A little about you">
-    <h2 class="q-title">On an average day, how much time do you spend using digital devices, excluding essential academic or work-related tasks?</h2>
+  <template data-step="device_usage" data-section="A quick hello">
+    <h2 class="q-title">Q3. On a typical day, about how much time do you spend on digital devices, excluding essential study or work?</h2>
     <div class="options options--radio" data-field="device_usage">
-      <label class="option"><input type="radio" name="device_usage" value="lt_2h" required><span>Less than 2 hours</span></label>
-      <label class="option"><input type="radio" name="device_usage" value="2_4h"><span>2–4 hours</span></label>
-      <label class="option"><input type="radio" name="device_usage" value="4_6h"><span>4–6 hours</span></label>
-      <label class="option"><input type="radio" name="device_usage" value="6_8h"><span>6–8 hours</span></label>
-      <label class="option"><input type="radio" name="device_usage" value="gt_8h"><span>More than 8 hours</span></label>
+      <label class="option"><input type="radio" name="device_usage" value="lt_2h" required><span>Under 2 hours</span></label>
+      <label class="option"><input type="radio" name="device_usage" value="2_4h"><span>2 to under 4</span></label>
+      <label class="option"><input type="radio" name="device_usage" value="4_6h"><span>4 to under 6</span></label>
+      <label class="option"><input type="radio" name="device_usage" value="6_8h"><span>6 to under 8</span></label>
+      <label class="option"><input type="radio" name="device_usage" value="gte_8h"><span>8 or more</span></label>
     </div>
-  </template>
-
-  <!-- STEP: Q4 baseline retro interest (Likert 1-5) -->
-  <template data-step="retro_baseline" data-section="A little about you">
-    <h2 class="q-title">Before continuing, how interested are you in vintage or retro-inspired products?</h2>
-    <div class="likert" data-field="retro_baseline" data-name="retro_baseline" data-low="Not at all interested" data-high="Extremely interested"></div>
   </template>
 
   <!-- STEP: scenario (content injected by JS based on random assignment) -->
-  <template data-step="scenario" data-section="Imagine your day">
-    <h2 class="q-title" id="scenario-heading">Imagine your day</h2>
-    <p class="q-intro">Take a moment to imagine the situation described below. There are no right or wrong reactions - simply picture yourself in the situation.</p>
+  <template data-step="scenario" data-section="Picture this">
+    <h2 class="q-title" id="scenario-heading">Picture this</h2>
+    <p class="q-intro">Take a slow breath and imagine that the day below is yours.</p>
     <div class="scenario-box" id="scenario-text"></div>
-    <p class="scenario-ack-label">
-      <label class="option option--ack"><input type="checkbox" id="scenario-ack" required><span>I've pictured myself in this situation and I'm ready to continue.</span></label>
-    </p>
   </template>
 
-  <!-- STEP: Q5-Q8 fatigue block -->
-  <template data-step="fatigue_block" data-section="How would you feel?">
-    <h2 class="q-title">How would you feel?</h2>
-    <p class="q-intro">Based on the situation you just imagined, indicate how much you agree or disagree with each statement.</p>
+  <!-- STEP: Q4-Q6 fatigue block -->
+  <template data-step="fatigue_block" data-section="Checking in with you">
+    <h2 class="q-title">Stay with that day for a moment. How do you feel right now?</h2>
+    <p class="q-intro">From here, 1 = Strongly disagree and 5 = Strongly agree.</p>
     <div class="likert-group">
       <div class="likert-item">
-        <p class="likert-item__stmt">The situation described involved an excessive amount of digital information or activity.</p>
-        <div class="likert likert--compact" data-field="q5" data-name="q5" data-low="Strongly Disagree" data-high="Strongly Agree"></div>
+        <p class="likert-item__stmt">Q4. I feel mentally exhausted.</p>
+        <div class="likert likert--compact" data-field="q4" data-name="q4" data-low="Strongly disagree" data-high="Strongly agree"></div>
       </div>
       <div class="likert-item">
-        <p class="likert-item__stmt">The situation described would leave me mentally exhausted.</p>
-        <div class="likert likert--compact" data-field="q6" data-name="q6" data-low="Strongly Disagree" data-high="Strongly Agree"></div>
+        <p class="likert-item__stmt">Q5. I feel it would be hard to concentrate.</p>
+        <div class="likert likert--compact" data-field="q5" data-name="q5" data-low="Strongly disagree" data-high="Strongly agree"></div>
       </div>
       <div class="likert-item">
-        <p class="likert-item__stmt">The situation described would make me feel mentally drained.</p>
-        <div class="likert likert--compact" data-field="q7" data-name="q7" data-low="Strongly Disagree" data-high="Strongly Agree"></div>
-      </div>
-      <div class="likert-item">
-        <p class="likert-item__stmt">The situation described would make me feel tired of engaging with digital devices and content.</p>
-        <div class="likert likert--compact" data-field="q8" data-name="q8" data-low="Strongly Disagree" data-high="Strongly Agree"></div>
+        <p class="likert-item__stmt">Q6. I feel tired of digital content.</p>
+        <div class="likert likert--compact" data-field="q6" data-name="q6" data-low="Strongly disagree" data-high="Strongly agree"></div>
       </div>
     </div>
   </template>
 
-  <!-- STEP: Q9-Q11 nostalgia block -->
-  <template data-step="nostalgia_block" data-section="A little nostalgia">
-    <h2 class="q-title">A little nostalgia for a time we never lived</h2>
-    <p class="q-intro">Think about the past, especially decades you may have only experienced through films, music, photographs or stories.</p>
+  <!-- STEP: Q7-Q9 nostalgia block -->
+  <template data-step="nostalgia_block" data-section="A little time travel">
+    <h2 class="q-title">Now think of decades you know only through films, music, photos or stories.</h2>
+    <p class="q-intro">From here, 1 = Strongly disagree and 5 = Strongly agree.</p>
     <div class="likert-group">
       <div class="likert-item">
-        <p class="likert-item__stmt">I sometimes feel a nostalgic longing for eras that I never personally experienced.</p>
-        <div class="likert likert--compact" data-field="q9" data-name="q9" data-low="Strongly Disagree" data-high="Strongly Agree"></div>
+        <p class="likert-item__stmt">Q7. Right now, I find myself thinking about eras before I was born.</p>
+        <div class="likert likert--compact" data-field="q7" data-name="q7" data-low="Strongly disagree" data-high="Strongly agree"></div>
       </div>
       <div class="likert-item">
-        <p class="likert-item__stmt">I sometimes wish I could have experienced the lifestyle or culture of an earlier era.</p>
-        <div class="likert likert--compact" data-field="q10" data-name="q10" data-low="Strongly Disagree" data-high="Strongly Agree"></div>
+        <p class="likert-item__stmt">Q8. Right now, I have positive feelings about a time before I was born.</p>
+        <div class="likert likert--compact" data-field="q8" data-name="q8" data-low="Strongly disagree" data-high="Strongly agree"></div>
       </div>
       <div class="likert-item">
-        <p class="likert-item__stmt">Earlier eras appeal to me in ways that go beyond their products, fashion or aesthetics.</p>
-        <div class="likert likert--compact" data-field="q11" data-name="q11" data-low="Strongly Disagree" data-high="Strongly Agree"></div>
+        <p class="likert-item__stmt">Q9. Right now, I am imagining what life was like for earlier generations.</p>
+        <div class="likert likert--compact" data-field="q9" data-name="q9" data-low="Strongly disagree" data-high="Strongly agree"></div>
       </div>
     </div>
   </template>
 
-  <!-- STEP: Q12-Q14 purchase intention block -->
-  <template data-step="purchase_block" data-section="Would you buy into the past?">
-    <h2 class="q-title">Would you buy into the past?</h2>
-    <p class="q-intro">We're interested in your genuine preferences, not just what looks good online.</p>
+  <!-- STEP: Q10 attention check -->
+  <template data-step="attention_check" data-section="A little time travel">
+    <h2 class="q-title">Q10. To show you are reading carefully, please select 4.</h2>
+    <p class="q-intro">From here, 1 = Strongly disagree and 5 = Strongly agree.</p>
+    <div class="likert" data-field="q10" data-name="q10" data-low="Strongly disagree" data-high="Strongly agree"></div>
+  </template>
+
+  <!-- STEP: Q11-Q13 purchase intention block -->
+  <template data-step="purchase_block" data-section="Your taste">
+    <h2 class="q-title">Next, think about vintage or retro-inspired products. Honest answers are the best answers!</h2>
+    <p class="q-intro">From here, 1 = Strongly disagree and 5 = Strongly agree.</p>
     <div class="likert-group">
       <div class="likert-item">
-        <p class="likert-item__stmt">I would consider purchasing a product inspired by an earlier era.</p>
-        <div class="likert likert--compact" data-field="q12" data-name="q12" data-low="Strongly Disagree" data-high="Strongly Agree"></div>
+        <p class="likert-item__stmt">Q11. Right now, I am interested in purchasing one.</p>
+        <div class="likert likert--compact" data-field="q11" data-name="q11" data-low="Strongly disagree" data-high="Strongly agree"></div>
       </div>
       <div class="likert-item">
-        <p class="likert-item__stmt">I am interested in owning retro products even when modern alternatives are available.</p>
-        <div class="likert likert--compact" data-field="q13" data-name="q13" data-low="Strongly Disagree" data-high="Strongly Agree"></div>
+        <p class="likert-item__stmt">Q12. Right now, I intend to buy one.</p>
+        <div class="likert likert--compact" data-field="q12" data-name="q12" data-low="Strongly disagree" data-high="Strongly agree"></div>
       </div>
       <div class="likert-item">
-        <p class="likert-item__stmt">I am likely to purchase a vintage or retro-inspired product in the next six months.</p>
-        <div class="likert likert--compact" data-field="q14" data-name="q14" data-low="Strongly Disagree" data-high="Strongly Agree"></div>
+        <p class="likert-item__stmt">Q13. Right now, I am likely to buy one.</p>
+        <div class="likert likert--compact" data-field="q13" data-name="q13" data-low="Strongly disagree" data-high="Strongly agree"></div>
       </div>
     </div>
+  </template>
+
+  <!-- STEP: Q14 manipulation check -->
+  <template data-step="manipulation_check" data-section="Almost there!">
+    <h2 class="q-title">Almost there!</h2>
+    <p class="q-intro">From here, 1 = Strongly disagree and 5 = Strongly agree.</p>
+    <p class="likert-item__stmt likert-item__stmt--solo">Q14. The day described earlier involved a very high amount of digital information and interruptions.</p>
+    <div class="likert" data-field="q14" data-name="q14" data-low="Strongly disagree" data-high="Strongly agree"></div>
   </template>
 
   <!-- STEP: Q15 retro wishlist (multi-select) -->
-  <template data-step="wishlist" data-section="Your retro wishlist">
-    <h2 class="q-title">Which types of vintage or retro-inspired products interest you?</h2>
-    <p class="q-intro">Select all that apply.</p>
+  <template data-step="wishlist" data-section="Almost there!">
+    <h2 class="q-title">Q15. Which retro finds catch your eye? Select all that apply.</h2>
     <div class="options options--check" data-field="wishlist">
-      <label class="option"><input type="checkbox" name="wishlist" value="retro_tech"><span>Retro technology <em>(digicams, cassette players, film cameras, wired earphones)</em></span></label>
-      <label class="option"><input type="checkbox" name="wishlist" value="retro_fashion"><span>Retro fashion <em>(Y2K clothing, vintage denim, thrifted jackets)</em></span></label>
-      <label class="option"><input type="checkbox" name="wishlist" value="retro_entertainment"><span>Retro entertainment <em>(vinyl records, CDs, cassette tapes)</em></span></label>
-      <label class="option"><input type="checkbox" name="wishlist" value="retro_accessories"><span>Retro accessories <em>(vintage watches, sunglasses, jewellery, bags)</em></span></label>
-      <label class="option"><input type="checkbox" name="wishlist" value="retro_decor"><span>Retro room decor <em>(posters, lamps, vintage-style furnishings)</em></span></label>
+      <label class="option"><input type="checkbox" name="wishlist" value="retro_tech"><span>Technology <em>(digicams, cassette players, film cameras, wired earphones)</em></span></label>
+      <label class="option"><input type="checkbox" name="wishlist" value="retro_fashion"><span>Fashion <em>(Y2K clothing, vintage denim, thrifted jackets)</em></span></label>
+      <label class="option"><input type="checkbox" name="wishlist" value="retro_entertainment"><span>Entertainment <em>(vinyl records, CDs, cassettes)</em></span></label>
+      <label class="option"><input type="checkbox" name="wishlist" value="retro_accessories"><span>Accessories <em>(watches, sunglasses, jewellery, bags)</em></span></label>
+      <label class="option"><input type="checkbox" name="wishlist" value="retro_decor"><span>Room decor <em>(posters, lamps, furnishings)</em></span></label>
       <label class="option option--divider"><input type="checkbox" name="wishlist" value="none" id="wishlist-none"><span>None of the above</span></label>
     </div>
   </template>
 
-  <!-- STEP: Q16 attention check -->
-  <template data-step="attention_check" data-section="One last quick check">
-    <h2 class="q-title">One last quick check</h2>
-    <p class="q-intro">To confirm that you're reading the questions carefully, please select <strong>“Agree”</strong> for this statement.</p>
-    <p class="likert-item__stmt likert-item__stmt--solo">I am paying attention to this survey.</p>
-    <div class="likert" data-field="q16" data-name="q16" data-low="Strongly Disagree" data-high="Strongly Agree"></div>
+  <!-- STEP: Q16 overall retro-product interest -->
+  <template data-step="retro_baseline" data-section="Almost there!">
+    <h2 class="q-title">Q16. In general, I am interested in retro products.</h2>
+    <p class="q-intro">From here, 1 = Strongly disagree and 5 = Strongly agree.</p>
+    <div class="likert" data-field="q16" data-name="q16" data-low="Strongly disagree" data-high="Strongly agree"></div>
   </template>
 
 </div>

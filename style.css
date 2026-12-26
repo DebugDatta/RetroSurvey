@@ -359,6 +359,21 @@ a, button, input, label { -webkit-tap-highlight-color: transparent; }
   gap: 10px;
 }
 
+.field-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.number-input {
+  width: 100%;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-control);
+  padding: 13px 16px;
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+}
+
 .option {
   display: flex;
   align-items: center;

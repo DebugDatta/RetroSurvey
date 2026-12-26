@@ -1,5 +1,5 @@
 /**
- * Logging Off, Looking Back — survey backend
+ * A Day in Your Life - survey backend
  * Google Apps Script Web App that receives a JSON payload from the
  * frontend (script.js) and appends one validated row per respondent to
  * the bound Google Sheet.
@@ -18,29 +18,31 @@ const COLUMNS = [
   "Response_ID",
   "Timestamp",
   "Consent",
-  "Age_Group",
+  // Keep this column in place to preserve existing sheet alignment.
+  "Age",
   "Eligible",
   "Digital_Device_Usage",
-  "Retro_Product_Interest_Baseline",
+  "Retro_Product_Interest_Q16",
   "Experimental_Condition",
   "Scenario_ID",
-  "Manipulation_Check_Q5",
+  "Manipulation_Check_Q14",
+  "Digital_Fatigue_Q4",
+  "Digital_Fatigue_Q5",
   "Digital_Fatigue_Q6",
-  "Digital_Fatigue_Q7",
-  "Digital_Fatigue_Q8",
+  "Vicarious_Nostalgia_Q7",
+  "Vicarious_Nostalgia_Q8",
   "Vicarious_Nostalgia_Q9",
-  "Vicarious_Nostalgia_Q10",
-  "Vicarious_Nostalgia_Q11",
+  "Purchase_Intention_Q11",
   "Purchase_Intention_Q12",
   "Purchase_Intention_Q13",
-  "Purchase_Intention_Q14",
   "Retro_Technology_Interest",
   "Retro_Fashion_Interest",
   "Retro_Entertainment_Interest",
   "Retro_Accessory_Interest",
   "Retro_Room_Decor_Interest",
   "None_Of_The_Above",
-  "Attention_Check_Q16",
+  // Retain legacy columns to preserve existing sheet alignment.
+  "Attention_Check_Q10",
   "Attention_Check_Passed",
   "Completion_Status",
 ];
@@ -49,40 +51,39 @@ const COLUMNS = [
 const REQUIRED_FIELDS = [
   "response_id",
   "consent",
-  "age_group",
+  "age",
   "digital_device_usage",
-  "retro_product_interest_baseline",
+  "retro_product_interest_q16",
   "experimental_condition",
   "scenario_id",
-  "manipulation_check_q5",
+  "manipulation_check_q14",
+  "digital_fatigue_q4",
+  "digital_fatigue_q5",
   "digital_fatigue_q6",
-  "digital_fatigue_q7",
-  "digital_fatigue_q8",
+  "vicarious_nostalgia_q7",
+  "vicarious_nostalgia_q8",
   "vicarious_nostalgia_q9",
-  "vicarious_nostalgia_q10",
-  "vicarious_nostalgia_q11",
+  "attention_check_q10",
+  "purchase_intention_q11",
   "purchase_intention_q12",
   "purchase_intention_q13",
-  "purchase_intention_q14",
-  "attention_check_q16",
 ];
 
 const LIKERT_FIELDS = [
-  "retro_product_interest_baseline",
-  "manipulation_check_q5",
+  "retro_product_interest_q16",
+  "manipulation_check_q14",
+  "digital_fatigue_q4",
+  "digital_fatigue_q5",
   "digital_fatigue_q6",
-  "digital_fatigue_q7",
-  "digital_fatigue_q8",
+  "vicarious_nostalgia_q7",
+  "vicarious_nostalgia_q8",
   "vicarious_nostalgia_q9",
-  "vicarious_nostalgia_q10",
-  "vicarious_nostalgia_q11",
+  "attention_check_q10",
+  "purchase_intention_q11",
   "purchase_intention_q12",
   "purchase_intention_q13",
-  "purchase_intention_q14",
-  "attention_check_q16",
 ];
 
-const VALID_AGE_GROUPS = ["18_21", "22_25", "26_29"]; // under_18 / 30_plus never reach the backend
 const VALID_CONDITIONS = ["Treatment", "Control"];
 const VALID_SCENARIO_IDS = ["A", "B"];
 
@@ -125,7 +126,7 @@ function doPost(e) {
 // Allow a simple GET for a human to confirm the deployment is live.
 function doGet() {
   return ContentService.createTextOutput(
-    "Logging Off, Looking Back — survey endpoint is live. POST JSON to submit a response."
+    "A Day in Your Life - survey endpoint is live. POST JSON to submit a response."
   ).setMimeType(ContentService.MimeType.TEXT);
 }
 
@@ -147,8 +148,8 @@ function validatePayload(body) {
     }
   }
 
-  if (!VALID_AGE_GROUPS.includes(body.age_group)) {
-    return { ok: false, message: "Invalid or ineligible age_group." };
+  if (typeof body.age !== "number" || !Number.isInteger(body.age)) {
+    return { ok: false, message: "Invalid age value." };
   }
   if (body.consent !== "Yes") {
     return { ok: false, message: "Non-consenting responses must not be submitted." };
@@ -183,6 +184,27 @@ function ensureHeaderRow(sheet) {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(COLUMNS);
     sheet.setFrozenRows(1);
+  } else {
+    const headerRenames = {
+      Age_Group: "Age",
+      Retro_Product_Interest_Q15: "Retro_Product_Interest_Q16",
+      Manipulation_Check_Q13: "Manipulation_Check_Q14",
+      Digital_Fatigue_Q3: "Digital_Fatigue_Q4",
+      Digital_Fatigue_Q4: "Digital_Fatigue_Q5",
+      Digital_Fatigue_Q5: "Digital_Fatigue_Q6",
+      Vicarious_Nostalgia_Q6: "Vicarious_Nostalgia_Q7",
+      Vicarious_Nostalgia_Q7: "Vicarious_Nostalgia_Q8",
+      Vicarious_Nostalgia_Q8: "Vicarious_Nostalgia_Q9",
+      Purchase_Intention_Q10: "Purchase_Intention_Q11",
+      Purchase_Intention_Q11: "Purchase_Intention_Q12",
+      Purchase_Intention_Q12: "Purchase_Intention_Q13",
+      Attention_Check_Q9: "Attention_Check_Q10",
+    };
+    const headers = sheet.getRange(1, 1, 1, COLUMNS.length).getValues()[0];
+    const updatedHeaders = headers.map((header) => headerRenames[header] || header);
+    if (updatedHeaders.some((header, index) => header !== headers[index])) {
+      sheet.getRange(1, 1, 1, COLUMNS.length).setValues([updatedHeaders]);
+    }
   }
 }
 
@@ -201,30 +223,30 @@ function appendRow(sheet, body) {
     body.response_id,
     new Date(), // server-generated timestamp, not trusted from the client
     body.consent,
-    body.age_group,
+    body.age,
     body.eligible === true || body.eligible === "true",
     body.digital_device_usage,
-    Number(body.retro_product_interest_baseline),
+    Number(body.retro_product_interest_q16),
     body.experimental_condition,
     body.scenario_id,
-    Number(body.manipulation_check_q5),
+    Number(body.manipulation_check_q14),
+    Number(body.digital_fatigue_q4),
+    Number(body.digital_fatigue_q5),
     Number(body.digital_fatigue_q6),
-    Number(body.digital_fatigue_q7),
-    Number(body.digital_fatigue_q8),
+    Number(body.vicarious_nostalgia_q7),
+    Number(body.vicarious_nostalgia_q8),
     Number(body.vicarious_nostalgia_q9),
-    Number(body.vicarious_nostalgia_q10),
-    Number(body.vicarious_nostalgia_q11),
+    Number(body.purchase_intention_q11),
     Number(body.purchase_intention_q12),
     Number(body.purchase_intention_q13),
-    Number(body.purchase_intention_q14),
     wishlistHas("retro_technology_interest"),
     wishlistHas("retro_fashion_interest"),
     wishlistHas("retro_entertainment_interest"),
     wishlistHas("retro_accessory_interest"),
     wishlistHas("retro_room_decor_interest"),
     wishlistHas("none_of_the_above"),
-    Number(body.attention_check_q16),
-    Number(body.attention_check_q16) === 5 ? 1 : 0,
+    Number(body.attention_check_q10),
+    Number(body.attention_check_q10) === 4 ? 1 : 0,
     "Completed",
   ];
 
