@@ -78,7 +78,7 @@ There is no package manifest, bundler, or compile step. The HTML loads the style
 2. Answer values, the current screen, the random condition, and a response UUID are held in JavaScript state and saved to `sessionStorage` under `loolb_survey_v7`.
 3. On the final screen, `script.js` constructs a JSON object and sends it to the Apps Script Web App configured in `CONFIG.ENDPOINT_URL`.
 4. The frontend sends the request with content type `text/plain;charset=utf-8` to avoid a CORS preflight. The Apps Script endpoint parses the body as JSON.
-5. `Code.gs` validates the required fields and scale values, obtains a script lock, creates or updates the header row if needed, checks the response UUID for duplicates, then appends a row.
+5. `Code.gs` validates the required fields and scale values, obtains a script lock, creates the header row only when the sheet is empty, checks the response UUID for duplicates, then appends a row.
 6. The frontend shows the completion screen only after a successful response. Network or backend errors show an error screen and allow the participant to retry.
 
 ### Browser storage and incomplete surveys
@@ -151,7 +151,15 @@ Q15 is stored as separate 0/1 indicator columns rather than one multi-value cell
 
 ### Existing sheet compatibility
 
-When a `Responses` sheet already contains data, `ensureHeaderRow` renames a known set of historical question headers in place. It does not rewrite or reorder response rows. Before deploying a schema change to an active study, make a backup of the spreadsheet and confirm that the existing header positions match the row-write order in `COLUMNS`.
+`ensureHeaderRow` creates and freezes the header row only when the `Responses` sheet is empty. It does not change headers or data in an existing sheet. This avoids repeatedly renaming headings on later submissions.
+
+Earlier versions attempted to rename historical question headers each time a response was submitted. Because some old and new question labels overlap, repeated submissions could shift header names while leaving response values in place. Before using the current version:
+
+- If the `Responses` tab contains only disposable test entries, verify that first, then delete that tab. The next valid submission will create a fresh tab with headings in the current `COLUMNS` order.
+- If the tab contains real participant data, do not delete it. Make a backup, retain every response row, and correct only the row 1 headings to match `COLUMNS` in `Code.gs`. The values are positionally written, so do not sort or move the response columns.
+- After resetting or repairing the header row, submit at least two test entries and confirm that the heading row remains unchanged after both. Remove only the test rows afterward.
+
+Before deploying any future schema change, back up the spreadsheet and verify that every header position still matches the row-write order in `COLUMNS`.
 
 ## Setup and deployment
 

@@ -22,7 +22,7 @@
      this form sends and never grants read/edit access to the sheet.
   ------------------------------------------------------------------- */
   const CONFIG = {
-    ENDPOINT_URL: "https://script.google.com/macros/s/AKfycbwnFw4iUODcZ3itIL3NP8Uh21aiy4AuJvbdwT0tZz72_scLi5z4Ah2K7JWORAKmls5Knw/exec",
+    ENDPOINT_URL: "https://script.google.com/macros/s/AKfycbzlTadqju796EZRd7GkHsUnO6g39tkbkeJrkpc2-vvdAqJnDBkdtnO0XHAMtzqkyQkP1A/exec",
     STORAGE_KEY: "loolb_survey_v7",
   };
 

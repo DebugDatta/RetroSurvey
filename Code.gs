@@ -184,27 +184,6 @@ function ensureHeaderRow(sheet) {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(COLUMNS);
     sheet.setFrozenRows(1);
-  } else {
-    const headerRenames = {
-      Age_Group: "Age",
-      Retro_Product_Interest_Q15: "Retro_Product_Interest_Q16",
-      Manipulation_Check_Q13: "Manipulation_Check_Q14",
-      Digital_Fatigue_Q3: "Digital_Fatigue_Q4",
-      Digital_Fatigue_Q4: "Digital_Fatigue_Q5",
-      Digital_Fatigue_Q5: "Digital_Fatigue_Q6",
-      Vicarious_Nostalgia_Q6: "Vicarious_Nostalgia_Q7",
-      Vicarious_Nostalgia_Q7: "Vicarious_Nostalgia_Q8",
-      Vicarious_Nostalgia_Q8: "Vicarious_Nostalgia_Q9",
-      Purchase_Intention_Q10: "Purchase_Intention_Q11",
-      Purchase_Intention_Q11: "Purchase_Intention_Q12",
-      Purchase_Intention_Q12: "Purchase_Intention_Q13",
-      Attention_Check_Q9: "Attention_Check_Q10",
-    };
-    const headers = sheet.getRange(1, 1, 1, COLUMNS.length).getValues()[0];
-    const updatedHeaders = headers.map((header) => headerRenames[header] || header);
-    if (updatedHeaders.some((header, index) => header !== headers[index])) {
-      sheet.getRange(1, 1, 1, COLUMNS.length).setValues([updatedHeaders]);
-    }
   }
 }
 
