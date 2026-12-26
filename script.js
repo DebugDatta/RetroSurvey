@@ -453,6 +453,15 @@
   }
 
   function setupEmailCopyButtons() {
+    document.addEventListener("click", (event) => {
+      const clickedDisclosure = event.target instanceof Element
+        ? event.target.closest(".email-disclosure")
+        : null;
+      document.querySelectorAll(".email-disclosure[open]").forEach((disclosure) => {
+        if (disclosure !== clickedDisclosure) disclosure.open = false;
+      });
+    });
+
     document.querySelectorAll("[data-copy-email]").forEach((button) => {
       button.addEventListener("click", async () => {
         const status = button.parentElement.querySelector(".email-copy__status");
@@ -460,6 +469,10 @@
         try {
           await navigator.clipboard.writeText(button.dataset.copyEmail);
           status.textContent = "Email copied to clipboard.";
+          window.setTimeout(() => {
+            button.closest(".email-disclosure").open = false;
+            status.textContent = "";
+          }, 1000);
         } catch (error) {
           console.error("Could not copy email address:", error);
           status.textContent = "Copy failed. Select the email address above to copy it.";
