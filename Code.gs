@@ -12,8 +12,8 @@
 
 const SHEET_NAME = "Responses";
 
-// Column order == row write order. Keep this in sync with
-// Google_Sheets_Schema.md if you ever change it.
+// Column order == row write order. Keep this in sync with the data dictionary
+// in README.md if you ever change it.
 const COLUMNS = [
   "Response_ID",
   "Timestamp",
