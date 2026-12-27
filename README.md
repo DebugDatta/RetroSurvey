@@ -185,6 +185,10 @@ Host `index.html`, `style.css`, and `script.js` together on any static HTTPS hos
 
 The Clipboard API used by the contact email buttons requires a secure browser context in many browsers. Use the HTTPS deployment or localhost when testing clipboard behavior. Opening the page directly as a local file may prevent clipboard access, although the email remains visible for manual copying.
 
+#### Netlify badge
+
+The "Powered by Netlify" badge may be injected by Netlify on the hosted site. It is not part of this repository, and the survey CSS does not attempt to select or hide Netlify-injected elements. If the badge obscures a survey control, open the site configuration in the Netlify dashboard and disable the site badge. The mobile survey layout also leaves extra scroll clearance after the navigation controls as a fallback, but disabling an overlapping host badge is the preferred fix.
+
 ## Testing and release checklist
 
 Test the deployed frontend and backend before collecting real data:
@@ -205,7 +209,7 @@ Test the deployed frontend and backend before collecting real data:
 
 ### Responsive and accessibility checks
 
-Test at narrow phone widths, standard phone widths, tablet widths, desktop widths, and landscape orientation. The current CSS has breakpoints at 760, 480, 420, and 360 CSS pixels. Confirm there is no horizontal page scrolling, question text wraps, buttons remain usable, and the full page can scroll when the consent screen or question card is taller than the viewport. Also test keyboard navigation, visible focus indicators, reduced-motion settings, and browser zoom.
+Test at narrow phone widths, standard phone widths, tablet widths, desktop widths, and landscape orientation. The current CSS has breakpoints at 760, 480, 420, and 360 CSS pixels. Decorative floaties are hidden at widths up to 760px so they cannot cover the progress label or navigation; at widths up to 480px, additional bottom scroll clearance is reserved after the survey controls. Confirm there is no horizontal page scrolling, question text wraps, buttons remain usable, and the full page can scroll when the consent screen or question card is taller than the viewport. On Netlify, test with the site badge disabled, and if it must remain on, confirm that scrolling the navigation above it is possible. Also test keyboard navigation, visible focus indicators, reduced-motion settings, and browser zoom.
 
 ### Backend validation checks
 
