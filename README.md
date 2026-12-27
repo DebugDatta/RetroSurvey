@@ -54,7 +54,7 @@ The questionnaire consists of 11 question screens, with some screens containing 
 10. **Product preferences, Q15:** A multiple-select checklist of retro product categories, including an exclusive None of the above option.
 11. **Overall interest, Q16:** One agreement rating about general interest in retro products.
 
-For the Likert items, 1 means Strongly disagree and 5 means Strongly agree. The interface requires a response to every displayed item. A participant can navigate backward before submitting; incomplete surveys are not submitted automatically.
+For the Likert items, 1 means Strongly disagree and 5 means Strongly agree. The interface requires a response to every displayed item. A **Previous** button is available on every question screen. From the consent screen it returns to the welcome page; from later screens it returns to the preceding question and preserves saved answers. Incomplete surveys are not submitted automatically.
 
 After the final question, the participant submits the response and sees a separate completion or error screen based on the backend result.
 

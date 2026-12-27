@@ -128,7 +128,7 @@
     progressFill.style.width = pct + "%";
     progressTrack.setAttribute("aria-valuenow", String(pct));
     progressLabel.textContent = `Step ${state.stepIndex + 1} of ${STEP_COUNT}`;
-    btnBack.hidden = state.stepIndex === 0;
+    btnBack.hidden = false;
     btnNext.textContent = state.stepIndex === STEP_COUNT - 1 ? "Submit" : "Next";
     hideError();
 
@@ -324,7 +324,10 @@
   });
 
   btnBack.addEventListener("click", () => {
-    if (state.stepIndex === 0) return;
+    if (state.stepIndex === 0) {
+      showScreen("landing");
+      return;
+    }
     state.stepIndex -= 1;
     renderStep();
   });
